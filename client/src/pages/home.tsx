@@ -56,9 +56,9 @@ export default function Home() {
     createCheckout({ discount: 0 });
   };
 
-  // Set countdown to 3 days from now
+  // Set countdown to 15 minutes from now
   const offerEndDate = new Date();
-  offerEndDate.setDate(offerEndDate.getDate() + 3);
+  offerEndDate.setMinutes(offerEndDate.getMinutes() + 15);
 
   return (
     <div className="min-h-screen bg-background">
