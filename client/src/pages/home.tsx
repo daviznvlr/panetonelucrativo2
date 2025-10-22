@@ -53,7 +53,7 @@ export default function Home() {
   const { createCheckout, isLoading } = useStripeCheckout();
 
   const handlePurchaseClick = () => {
-    createCheckout({ discount: 0 });
+    window.open('https://pay.kiwify.com.br/gDLcgEB', '_blank');
   };
 
   // Set countdown to 15 minutes from now
@@ -631,19 +631,9 @@ export default function Home() {
               className="w-full text-xl font-semibold uppercase tracking-wide shadow-xl transition-all duration-300"
               data-testid="button-final-cta"
               onClick={handlePurchaseClick}
-              disabled={isLoading}
             >
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Processando...
-                </>
-              ) : (
-                <>
-                  Quero Acesso Completo Agora
-                  <ArrowRight className="ml-2 w-6 h-6" />
-                </>
-              )}
+              Quero Acesso Completo Agora
+              <ArrowRight className="ml-2 w-6 h-6" />
             </Button>
 
             <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-4">
