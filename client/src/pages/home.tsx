@@ -37,6 +37,9 @@ import testimonial1 from "@assets/f5fa9ca8-3586-46f7-b8c7-0dcee09a2db0_176116831
 import testimonial2 from "@assets/74e98264-0477-4c86-8a1f-54b4f07022da_1761168316020.jfif";
 import testimonial3 from "@assets/b3e2508e-4f03-479c-a86a-26981fe1a9d6_1761168317341.jfif";
 import testimonial4 from "@assets/6b31be25-fdc9-4175-94f0-6a98be390c0c_1761168318567.jfif";
+import recipeTradicional from "@assets/1_1761168382482.jpg";
+import recipeChocolate from "@assets/2_1761168433372.jpg";
+import recipeFrutas from "@assets/3_1761168458334.png";
 import { LeadForm } from "@/components/lead-form";
 import { CountdownTimer } from "@/components/countdown-timer";
 import { ExitIntentPopup } from "@/components/exit-intent-popup";
@@ -357,7 +360,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
             <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
               <img
-                src={heroImage}
+                src={recipeTradicional}
                 alt="Panetone Tradicional Gourmet"
                 className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500"
               />
@@ -370,20 +373,20 @@ export default function Home() {
 
             <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
               <img
-                src={chocolateImage}
-                alt="Panetone de Chocolate Belga"
+                src={recipeChocolate}
+                alt="Panetone de Chocolate Trufado"
                 className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                 <p className="text-white font-semibold text-xl p-6">
-                  Panetone de Chocolate Belga
+                  Panetone de Chocolate Trufado
                 </p>
               </div>
             </div>
 
             <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
               <img
-                src={fruitImage}
+                src={recipeFrutas}
                 alt="Panetone de Frutas Cristalizadas"
                 className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500"
               />
