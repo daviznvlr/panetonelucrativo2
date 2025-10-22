@@ -42,7 +42,6 @@ import recipeChocolate from "@assets/2_1761168433372.jpg";
 import recipeFrutas from "@assets/3_1761168458334.png";
 import { LeadForm } from "@/components/lead-form";
 import { CountdownTimer } from "@/components/countdown-timer";
-import { ExitIntentPopup } from "@/components/exit-intent-popup";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 
 export default function Home() {
@@ -62,8 +61,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <ExitIntentPopup />
-      
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image with Dark Overlay */}
