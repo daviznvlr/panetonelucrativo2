@@ -66,9 +66,64 @@ attached_assets/
 └── generated_images/   # Imagens de panetones geradas
 ```
 
+## Features Implementadas
+
+### 1. Formulário de Captura de Leads
+- **Schema de Leads:** Tabela PostgreSQL com campos: email, name, phone, source, createdAt
+- **API Endpoint:** `POST /api/leads` - salva leads no banco de dados
+- **Frontend:** Componente `LeadForm` reutilizável com validação
+- **Seção na Landing Page:** "Receba 3 Receitas Bônus Grátis" - lead magnet estratégico
+- **Validação:** Zod schema com validação de email
+
+### 2. Contador Regressivo de Oferta
+- **Componente:** `CountdownTimer` - mostra tempo restante da oferta
+- **Localização:** Seção de CTA final
+- **Configuração:** Atualmente configurado para 3 dias a partir da visita
+- **Recursos:** Atualização em tempo real, formatação de dias/horas/minutos/segundos
+
+### 3. Pop-up de Saída (Exit Intent)
+- **Componente:** `ExitIntentPopup` - detecta quando usuário tenta sair
+- **Funcionalidade:** Aparece quando mouse sai pelo topo da página
+- **Oferta Especial:** Desconto de 30% (R$ 97 → R$ 67)
+- **Captura de Lead:** Formulário integrado para receber código de desconto
+- **Controle:** Mostra apenas uma vez por sessão (sessionStorage)
+
+### 4. Integração Stripe Checkout
+- **API Endpoint:** `POST /api/create-checkout-session` - cria sessão de checkout
+- **Modo:** Stripe Checkout hospedado (hosted checkout page)
+- **Configuração de Preço:** R$ 97 (configurável no código)
+- **Moeda:** BRL (Real Brasileiro)
+- **Redirecionamento:** Success URL e Cancel URL configurados
+
+#### Como Configurar Stripe
+
+Para ativar os pagamentos via Stripe, você precisa adicionar a seguinte variável de ambiente:
+
+1. **STRIPE_SECRET_KEY:** Chave secreta do Stripe
+   - Acesse: https://dashboard.stripe.com/apikeys
+   - Copie sua "Secret key" (começa com `sk_`)
+   - **IMPORTANTE:** Esta chave deve ser mantida em segredo
+   
+2. **Modo de Teste vs Produção:**
+   - Use chaves de teste (`sk_test_...`) durante desenvolvimento
+   - Use chaves de produção (`sk_live_...`) apenas quando publicar
+
+**Status Atual:** A integração está implementada e funcionará assim que as chaves forem adicionadas às variáveis de ambiente.
+
+## Banco de Dados
+
+### Tabelas
+- **leads:** Armazena leads capturados (email, nome, telefone, origem)
+
+### Como Acessar
+```bash
+# Ver todas as leads capturadas
+# Acesse: http://localhost:5000/api/leads (endpoint GET)
+```
+
 ## Próximos Passos Potenciais
-- Integrar formulário de captura de leads
-- Adicionar gateway de pagamento (Stripe/PayPal)
-- Implementar contador regressivo de oferta
+- Criar página de sucesso pós-compra
+- Implementar envio automático de emails (confirmação de lead, entrega do produto)
 - Analytics e tracking de conversões
 - A/B testing de CTAs
+- Dashboard admin para visualizar leads e vendas

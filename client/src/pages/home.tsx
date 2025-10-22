@@ -25,19 +25,37 @@ import {
   Users,
   Shield,
   ShieldCheck,
+  Download,
+  Loader2,
 } from "lucide-react";
 import heroImage from "@assets/generated_images/Gourmet_panettone_hero_image_d67a1fd6.png";
 import chocolateImage from "@assets/generated_images/Chocolate_panettone_closeup_43d57864.png";
 import fruitImage from "@assets/generated_images/Fruit_nut_panettone_slice_7ac624ff.png";
 import bakingImage from "@assets/generated_images/Woman_baking_panettones_happily_91ce2dad.png";
+import { LeadForm } from "@/components/lead-form";
+import { CountdownTimer } from "@/components/countdown-timer";
+import { ExitIntentPopup } from "@/components/exit-intent-popup";
+import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 
 export default function Home() {
   const scrollToCTA = () => {
     document.getElementById('final-cta')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const { createCheckout, isLoading } = useStripeCheckout();
+
+  const handlePurchaseClick = () => {
+    createCheckout({ discount: 0 });
+  };
+
+  // Set countdown to 3 days from now
+  const offerEndDate = new Date();
+  offerEndDate.setDate(offerEndDate.getDate() + 3);
+
   return (
     <div className="min-h-screen bg-background">
+      <ExitIntentPopup />
+      
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image with Dark Overlay */}
@@ -378,6 +396,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Lead Capture Section */}
+      <section className="py-20 md:py-24 bg-primary/5">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <Download className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4 text-foreground">
+                Receba 3 Receitas Bônus Grátis!
+              </h2>
+              <p className="text-lg text-foreground/80 mb-6 leading-relaxed">
+                Cadastre-se agora e receba gratuitamente 3 receitas exclusivas de
+                panetones gourmet direto no seu email, além de dicas especiais para
+                começar seu negócio lucrativo.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Panetone de Chocolate com Ganache",
+                  "Panetone Vegano de Frutas Secas",
+                  "Panetone Red Velvet Premium",
+                ].map((recipe, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span className="text-foreground">{recipe}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Card className="p-8">
+              <LeadForm 
+                source="lead_magnet"
+                submitButtonText="Quero as Receitas Grátis"
+              />
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Social Proof Section */}
       <section className="py-20 md:py-24 bg-card">
         <div className="max-w-6xl mx-auto px-6">
@@ -563,9 +620,13 @@ export default function Home() {
           >
             Comece Sua Jornada Lucrativa Hoje
           </h2>
-          <p className="text-xl text-card-foreground/80 mb-8">
+          <p className="text-xl text-card-foreground/80 mb-6">
             Tudo o que você precisa para começar a lucrar com panetones gourmet
           </p>
+          
+          <div className="flex justify-center mb-8">
+            <CountdownTimer targetDate={offerEndDate} />
+          </div>
 
           <Card className="max-w-2xl mx-auto mb-8 p-8">
             <div className="mb-8">
@@ -595,9 +656,20 @@ export default function Home() {
               size="lg"
               className="w-full text-xl font-semibold uppercase tracking-wide shadow-xl transition-all duration-300"
               data-testid="button-final-cta"
+              onClick={handlePurchaseClick}
+              disabled={isLoading}
             >
-              Quero Acesso Completo Agora
-              <ArrowRight className="ml-2 w-6 h-6" />
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Processando...
+                </>
+              ) : (
+                <>
+                  Quero Acesso Completo Agora
+                  <ArrowRight className="ml-2 w-6 h-6" />
+                </>
+              )}
             </Button>
 
             <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-4">
