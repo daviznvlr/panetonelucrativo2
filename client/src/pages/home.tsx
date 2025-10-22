@@ -480,12 +480,12 @@ export default function Home() {
               </div>
               <div className="flex items-start gap-4 mb-4">
                 <Avatar className="w-16 h-16 flex-shrink-0">
-                  <AvatarImage src={testimonial3} alt="João Mendes" />
-                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">JM</AvatarFallback>
+                  <AvatarImage src={testimonial3} alt="Roberta Silveira" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">RS</AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="font-semibold text-lg text-card-foreground">
-                    João Mendes
+                    Roberta Silveira
                   </p>
                   <div className="flex text-primary">
                     {[...Array(5)].map((_, i) => (
