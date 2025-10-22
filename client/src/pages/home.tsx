@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
   Accordion,
   AccordionContent,
@@ -32,6 +33,10 @@ import heroImage from "@assets/generated_images/Gourmet_panettone_hero_image_d67
 import chocolateImage from "@assets/generated_images/Chocolate_panettone_closeup_43d57864.png";
 import fruitImage from "@assets/generated_images/Fruit_nut_panettone_slice_7ac624ff.png";
 import bakingImage from "@assets/generated_images/Woman_baking_panettones_happily_91ce2dad.png";
+import testimonial1 from "@assets/f5fa9ca8-3586-46f7-b8c7-0dcee09a2db0_1761168314681.jfif";
+import testimonial2 from "@assets/74e98264-0477-4c86-8a1f-54b4f07022da_1761168316020.jfif";
+import testimonial3 from "@assets/b3e2508e-4f03-479c-a86a-26981fe1a9d6_1761168317341.jfif";
+import testimonial4 from "@assets/6b31be25-fdc9-4175-94f0-6a98be390c0c_1761168318567.jfif";
 import { LeadForm } from "@/components/lead-form";
 import { CountdownTimer } from "@/components/countdown-timer";
 import { ExitIntentPopup } from "@/components/exit-intent-popup";
@@ -396,44 +401,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Lead Capture Section */}
-      <section className="py-20 md:py-24 bg-primary/5">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-                <Download className="w-8 h-8 text-primary" />
-              </div>
-              <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4 text-foreground">
-                Receba 3 Receitas Bônus Grátis!
-              </h2>
-              <p className="text-lg text-foreground/80 mb-6 leading-relaxed">
-                Cadastre-se agora e receba gratuitamente 3 receitas exclusivas de
-                panetones gourmet direto no seu email, além de dicas especiais para
-                começar seu negócio lucrativo.
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "Panetone de Chocolate com Ganache",
-                  "Panetone Vegano de Frutas Secas",
-                  "Panetone Red Velvet Premium",
-                ].map((recipe, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                    <span className="text-foreground">{recipe}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Card className="p-8">
-              <LeadForm 
-                source="lead_magnet"
-                submitButtonText="Quero as Receitas Grátis"
-              />
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* Social Proof Section */}
       <section className="py-20 md:py-24 bg-card">
@@ -451,9 +418,10 @@ export default function Home() {
                 "
               </div>
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-primary">MC</span>
-                </div>
+                <Avatar className="w-16 h-16 flex-shrink-0">
+                  <AvatarImage src={testimonial1} alt="Maria Clara" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">MC</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold text-lg text-card-foreground">
                     Maria Clara
@@ -479,9 +447,10 @@ export default function Home() {
                 "
               </div>
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-primary">AS</span>
-                </div>
+                <Avatar className="w-16 h-16 flex-shrink-0">
+                  <AvatarImage src={testimonial2} alt="Ana Silva" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">AS</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold text-lg text-card-foreground">
                     Ana Silva
@@ -507,9 +476,10 @@ export default function Home() {
                 "
               </div>
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-primary">JM</span>
-                </div>
+                <Avatar className="w-16 h-16 flex-shrink-0">
+                  <AvatarImage src={testimonial3} alt="João Mendes" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">JM</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold text-lg text-card-foreground">
                     João Mendes
@@ -535,9 +505,10 @@ export default function Home() {
                 "
               </div>
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-primary">PC</span>
-                </div>
+                <Avatar className="w-16 h-16 flex-shrink-0">
+                  <AvatarImage src={testimonial4} alt="Paula Costa" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-2xl font-bold">PC</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold text-lg text-card-foreground">
                     Paula Costa
