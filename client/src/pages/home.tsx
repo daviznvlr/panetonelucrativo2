@@ -604,8 +604,8 @@ export default function Home() {
 
           <Card className="max-w-2xl mx-auto mb-8 p-8">
             <div className="mb-8">
-              <p className="text-muted-foreground text-lg mb-2">De R$ 297,00 por apenas</p>
-              <p className="text-6xl font-bold text-primary mb-2">R$ 97</p>
+              <p className="text-muted-foreground text-lg mb-2">De R$ 47,00 por apenas</p>
+              <p className="text-6xl font-bold text-primary mb-2">R$ 19,90</p>
               <p className="text-muted-foreground">Pagamento único • Acesso imediato</p>
             </div>
 
