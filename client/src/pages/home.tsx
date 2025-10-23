@@ -44,6 +44,12 @@ import { LeadForm } from "@/components/lead-form";
 import { CountdownTimer } from "@/components/countdown-timer";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
 
+declare global {
+  interface Window {
+    fbq?: (action: string, event: string, params?: Record<string, any>) => void;
+  }
+}
+
 export default function Home() {
   const scrollToCTA = () => {
     document.getElementById('final-cta')?.scrollIntoView({ behavior: 'smooth' });
@@ -52,6 +58,14 @@ export default function Home() {
   const { createCheckout, isLoading } = useStripeCheckout();
 
   const handlePurchaseClick = () => {
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'InitiateCheckout', {
+        content_name: 'Panetone Gourmet Lucrativo',
+        content_category: 'Digital Product',
+        value: 19.90,
+        currency: 'BRL'
+      });
+    }
     window.open('https://pay.kiwify.com.br/gDLcgEB', '_blank');
   };
 
