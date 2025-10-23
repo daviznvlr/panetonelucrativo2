@@ -44,6 +44,7 @@ import testimonial4 from "@assets/6b31be25-fdc9-4175-94f0-6a98be390c0c_176116831
 import recipeTradicional from "@assets/1_1761168382482.jpg";
 import recipeChocolate from "@assets/2_1761168433372.jpg";
 import recipeFrutas from "@assets/3_1761168458334.png";
+import panetoneVideo from "@assets/panetone-video.mp4";
 import { LeadForm } from "@/components/lead-form";
 import { CountdownTimer } from "@/components/countdown-timer";
 import { useStripeCheckout } from "@/hooks/use-stripe-checkout";
@@ -136,6 +137,34 @@ export default function Home() {
           <div className="flex items-center justify-center gap-2 text-white/90 text-sm md:text-base" data-testid="text-trust-badge">
             <ShieldCheck className="w-5 h-5" />
             <p>Mais de 2.000 alunas já transformaram suas receitas em lucro</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Section */}
+      <section className="py-16 md:py-20 bg-accent/20">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-8">
+            <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4 text-foreground">
+              Veja Como É Simples Começar
+            </h2>
+            <p className="text-lg text-foreground/80">
+              Em poucos dias, você vai estar vendendo seus próprios panetones gourmet
+            </p>
+          </div>
+          
+          <div className="max-w-3xl mx-auto">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl" data-testid="video-container">
+              <video
+                controls
+                className="w-full aspect-video"
+                poster={heroImage}
+                data-testid="video-panetone"
+              >
+                <source src={panetoneVideo} type="video/mp4" />
+                Seu navegador não suporta o elemento de vídeo.
+              </video>
+            </div>
           </div>
         </div>
       </section>
@@ -730,6 +759,16 @@ export default function Home() {
               <p>Pagamento 100% seguro • Acesso imediato após confirmação</p>
             </div>
           </Card>
+
+          <div className="flex justify-center mt-6">
+            <Card className="inline-flex items-center gap-3 px-8 py-4 bg-primary/10 border-primary/30">
+              <Shield className="w-8 h-8 text-primary" />
+              <div className="text-left">
+                <p className="font-bold text-lg text-card-foreground">Garantia de 7 Dias</p>
+                <p className="text-sm text-card-foreground/70">100% do seu dinheiro de volta se não ficar satisfeito</p>
+              </div>
+            </Card>
+          </div>
         </div>
       </section>
 
@@ -863,13 +902,35 @@ export default function Home() {
             <p className="text-card-foreground/70 mb-6">
               Transforme sua paixão em lucro
             </p>
-            <div className="flex justify-center gap-4 mb-6">
+            <div className="flex justify-center gap-4 mb-8">
               <a
                 href="mailto:contato@panetonegourmet.com"
                 className="text-card-foreground/70 hover:text-primary transition-colors"
               >
                 contato@panetonegourmet.com
               </a>
+            </div>
+
+            <div className="max-w-2xl mx-auto mb-8">
+              <Card className="p-8 bg-primary/5 border-primary/20 text-center">
+                <div className="mb-6">
+                  <h4 className="font-serif font-bold text-2xl md:text-3xl mb-3 text-card-foreground">
+                    Não Deixe Para Depois
+                  </h4>
+                  <p className="text-lg text-card-foreground/80 leading-relaxed">
+                    O Natal está chegando — comece hoje e colha os resultados!
+                  </p>
+                </div>
+                <Button
+                  size="lg"
+                  onClick={scrollToCTA}
+                  className="text-lg font-semibold uppercase tracking-wide"
+                  data-testid="button-footer-cta"
+                >
+                  Quero Lucrar com Panetones Agora
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Card>
             </div>
           </div>
 
