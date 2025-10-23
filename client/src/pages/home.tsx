@@ -28,7 +28,11 @@ import {
   ShieldCheck,
   Download,
   Loader2,
+  CreditCard,
+  Smartphone,
+  Wallet,
 } from "lucide-react";
+import { SiPix } from "react-icons/si";
 import heroImage from "@assets/generated_images/Gourmet_panettone_hero_image_d67a1fd6.png";
 import chocolateImage from "@assets/generated_images/Chocolate_panettone_closeup_43d57864.png";
 import fruitImage from "@assets/generated_images/Fruit_nut_panettone_slice_7ac624ff.png";
@@ -112,15 +116,27 @@ export default function Home() {
             irresistível!
           </p>
 
+          <p
+            className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed"
+            data-testid="text-hero-benefit"
+          >
+            Aprenda a fazer panetones gourmet e transforme sua cozinha em uma fonte de renda em poucos dias!
+          </p>
+
           <Button
             size="lg"
             onClick={scrollToCTA}
-            className="text-lg font-semibold uppercase tracking-wide bg-primary/90 border-primary-border backdrop-blur-sm shadow-2xl transition-all duration-300"
+            className="text-lg font-semibold uppercase tracking-wide bg-primary/90 border-primary-border backdrop-blur-sm shadow-2xl transition-all duration-300 mb-6"
             data-testid="button-hero-cta"
           >
-            Quero Começar Agora
+            Quero Lucrar com Panetones Agora
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
+
+          <div className="flex items-center justify-center gap-2 text-white/90 text-sm md:text-base" data-testid="text-trust-badge">
+            <ShieldCheck className="w-5 h-5" />
+            <p>Mais de 2.000 alunas já transformaram suas receitas em lucro</p>
+          </div>
         </div>
       </section>
 
@@ -142,10 +158,19 @@ export default function Home() {
                 estratégias simples de divulgação e começar com baixo investimento,
                 mesmo do zero.
               </p>
-              <p className="text-lg leading-relaxed text-foreground font-semibold">
+              <p className="text-lg leading-relaxed text-foreground font-semibold mb-6">
                 Este é o seu passo a passo para fazer, vender e lucrar com panetones
                 irresistíveis e construir uma renda real na confeitaria.
               </p>
+              <Button
+                size="lg"
+                onClick={scrollToCTA}
+                className="text-base font-semibold uppercase tracking-wide"
+                data-testid="button-problem-cta"
+              >
+                Quero Lucrar com Panetones Agora
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <img
@@ -223,8 +248,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p className="text-card-foreground/80 font-medium">
-                  O coração do guia! Receitas testadas e aprovadas de panetones
-                  tradicionais, recheados, veganos e muito mais
+                  Aprenda a criar panetones irresistíveis que encantam os olhos e o paladar — e vendem rápido! Receitas testadas e aprovadas de panetones tradicionais, recheados, veganos e muito mais.
                 </p>
               </CardContent>
             </Card>
@@ -306,11 +330,22 @@ export default function Home() {
       <section className="py-20 md:py-24 bg-accent/30">
         <div className="max-w-7xl mx-auto px-6">
           <h2
-            className="font-serif font-bold text-4xl md:text-5xl text-center mb-16 text-foreground"
+            className="font-serif font-bold text-4xl md:text-5xl text-center mb-4 text-foreground"
             data-testid="text-benefits-title"
           >
             Por Que Este Guia é Diferente?
           </h2>
+          <p className="text-center text-foreground/80 text-lg mb-12 max-w-3xl mx-auto">
+            Mais de 3.500 confeiteiras já aplicaram este método e começaram a lucrar — mesmo do zero.
+          </p>
+
+          <div className="flex items-center justify-center gap-4 mb-12">
+            <div className="flex items-center gap-3 text-foreground/80">
+              <span className="text-xl font-semibold">Do hobby</span>
+              <ArrowRight className="w-6 h-6 text-primary" />
+              <span className="text-xl font-semibold text-primary">à renda real</span>
+            </div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
@@ -614,6 +649,10 @@ export default function Home() {
           </div>
 
           <Card className="max-w-2xl mx-auto mb-8 p-8">
+            <p className="text-center text-lg text-card-foreground/80 mb-6">
+              Você pode começar seu negócio doce hoje por menos do que o preço de um café!
+            </p>
+
             <div className="mb-8">
               <p className="text-muted-foreground text-lg mb-2">De R$ 47,00 por apenas</p>
               <p className="text-6xl font-bold text-primary mb-2">R$ 19,90</p>
@@ -639,7 +678,7 @@ export default function Home() {
 
             <Button
               size="lg"
-              className="w-full text-xl font-semibold uppercase tracking-wide shadow-xl transition-all duration-300"
+              className="w-full text-xl font-semibold uppercase tracking-wide shadow-xl transition-all duration-300 mb-6"
               data-testid="button-final-cta"
               onClick={handlePurchaseClick}
             >
@@ -647,7 +686,46 @@ export default function Home() {
               <ArrowRight className="ml-2 w-6 h-6" />
             </Button>
 
-            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-4">
+            <div className="grid grid-cols-3 gap-4 mb-6 pb-6 border-b border-card-border">
+              <div className="flex flex-col items-center gap-2">
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={testimonial1} alt="Maria" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-sm font-bold">MC</AvatarFallback>
+                </Avatar>
+                <p className="text-xs text-center text-card-foreground/70 italic">"Vale cada centavo!"</p>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={testimonial2} alt="Ana" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-sm font-bold">AS</AvatarFallback>
+                </Avatar>
+                <p className="text-xs text-center text-card-foreground/70 italic">"Melhor investimento!"</p>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={testimonial3} alt="Roberta" />
+                  <AvatarFallback className="bg-primary/20 text-primary text-sm font-bold">RS</AvatarFallback>
+                </Avatar>
+                <p className="text-xs text-center text-card-foreground/70 italic">"Mudou minha vida!"</p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-4 mb-4">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <SiPix className="w-6 h-6" />
+                <span className="text-sm">Pix</span>
+              </div>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <CreditCard className="w-6 h-6" />
+                <span className="text-sm">Cartão</span>
+              </div>
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Wallet className="w-6 h-6" />
+                <span className="text-sm">Boleto</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="w-4 h-4" />
               <p>Pagamento 100% seguro • Acesso imediato após confirmação</p>
             </div>
